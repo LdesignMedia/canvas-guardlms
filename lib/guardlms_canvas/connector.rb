@@ -57,7 +57,9 @@ module GuardlmsCanvas
       raise Error, "Configure a website-bound inventory key or connect to GuardLMS" if token.empty? || token.match?(/[\r\n]/)
       raise Error, "Payload site URL differs from the configured Canvas URL" unless payload[:siteurl] == site_url
       result = request(PUSH_PATH, payload, token: token)
-      unless result["website_id"].is_a?(Integer) && result["components_upserted"].is_a?(Integer)
+      count = result["components_upserted"]
+      unless result["website_id"].is_a?(Integer) && count.is_a?(Integer) && count >= 0 &&
+             [true, false].include?(result["stale"])
         raise Error, "GuardLMS returned an unexpected response; inventory acceptance is unknown"
       end
       if result["stale"] == true
