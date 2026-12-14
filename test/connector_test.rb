@@ -20,7 +20,7 @@ class ConnectorTest < Minitest::Test
   class FakeHTTP
     attr_accessor :use_ssl, :verify_mode, :open_timeout, :read_timeout, :write_timeout, :max_retries
     attr_reader :requests
-    def initialize(code = "200", body = '{"data":{"website_id":7,"components_upserted":4}}')
+    def initialize(code = "200", body = '{"data":{"website_id":7,"stale":false,"components_upserted":4}}')
       @response = OpenStruct.new(code: code, body: body)
       @requests = []
     end
@@ -144,6 +144,15 @@ class ConnectorTest < Minitest::Test
       assert_includes error.message, "unique ignoring case"
     end
     assert_empty @http.requests
+  end
+
+  def test_rejects_negative_counts_and_invalid_stale_flags
+    ['{"website_id":7,"components_upserted":0}',
+     '{"website_id":7,"stale":false,"components_upserted":-1}',
+     '{"website_id":7,"stale":"true","components_upserted":0}'].each do |receipt|
+      @http = FakeHTTP.new("200", %({"data":#{receipt}}))
+      assert_raises(GuardlmsCanvas::Error) { connector.push(payload) }
+    end
   end
 
   def test_stale_response_is_not_reported_as_accepted_inventory
