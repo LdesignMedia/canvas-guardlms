@@ -29,7 +29,7 @@ Example payload, with illustrative versions and a placeholder timestamp:
   "canvas": {
     "version": "your-canvas-revision",
     "plugins": [
-      { "id": "guardlms", "version": "0.2.0", "enabled": true }
+      { "id": "guardlms", "version": "0.2.1", "enabled": true }
     ]
   },
   "ruby": { "version": "3.4.12" },

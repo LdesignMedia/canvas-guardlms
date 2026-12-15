@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 Gem::Specification.new do |spec|
   spec.name = "guardlms_canvas"
-  spec.version = "0.2.0"
+  spec.version = "0.2.1"
   spec.authors = ["Ldesign Media"]
   spec.summary = "Site-bound Canvas inventory reporting for GuardLMS"
   spec.homepage = "https://guardlms.com"
