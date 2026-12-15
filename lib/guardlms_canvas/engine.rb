@@ -47,7 +47,7 @@ module GuardlmsCanvas
     config.to_prepare do
       Canvas::Plugin.register(:guardlms, nil, {
         name: "GuardLMS", description: "Connect this Canvas installation to GuardLMS for daily inventory monitoring.",
-        version: "0.2.0", website: "https://guardlms.com", author: "Ldesign Media",
+        version: "0.2.1", website: "https://guardlms.com", author: "Ldesign Media",
         settings_partial: "guardlms_canvas/settings/link", encrypted_settings: [:api_key], settings: {}
       })
       if defined?(::PluginsController)

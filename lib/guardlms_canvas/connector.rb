@@ -88,7 +88,7 @@ module GuardlmsCanvas
       request["Authorization"] = "Bearer #{token}" if token
       request["Content-Type"] = "application/json"
       request["Accept"] = "application/json"
-      request["User-Agent"] = "GuardLMS-Canvas/0.2.0"
+      request["User-Agent"] = "GuardLMS-Canvas/0.2.1"
       request.body = JSON.generate(payload)
       http = @http_factory.call(endpoint)
       http.use_ssl = true

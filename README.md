@@ -34,8 +34,8 @@ preview the reported data and check when GuardLMS last accepted an inventory.
 - A GuardLMS API and dashboard with
   [Canvas integration support](https://github.com/LdesignMedia/guardlms/pull/2844) deployed.
 
-The repository is private and the gem is not published to RubyGems. Install from
-an authorized checkout using the steps below.
+Download the gem from [GitHub Releases](https://github.com/LdesignMedia/canvas-guardlms/releases)
+or install from a checkout using the steps below. The gem is not published to RubyGems.
 
 ## Installation
 
@@ -45,8 +45,7 @@ an authorized checkout using the steps below.
    git clone https://github.com/LdesignMedia/canvas-guardlms.git /opt/guardlms_canvas
    ```
 
-   Authenticate with a GitHub account or deployment credential that can read this
-   repository. Keep the checkout readable by the Canvas service user and available
+   Keep the checkout readable by the Canvas service user and available
    at the same path on each web and worker node.
 
 2. In your Canvas checkout, add `Gemfile.d/guardlms.rb`:
